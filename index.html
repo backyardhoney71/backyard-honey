@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-design="2">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Backyard Honey | Raw local honey from Allan's Apiary, Huntingdon</title>
+    <meta name="description" content="Backyard Honey: raw, unpasteurised honey from our own hives at Allan's Apiary in Huntingdon. Coarse strained, nothing added. £10 a jar, ordered by message on Facebook.">
+    <meta name="theme-color" content="#f59e0b">
+
+    <!-- Security: only this site's own files may run or load here. Facebook is allowed for its video player only. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'; frame-src https://www.facebook.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+
+    <!-- Link preview when the site is shared -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="en_GB">
+    <meta property="og:site_name" content="Backyard Honey">
+    <meta property="og:title" content="Backyard Honey | Raw local honey from Allan's Apiary, Huntingdon">
+    <meta property="og:description" content="Raw, unpasteurised honey from our own hives in Huntingdon. Coarse strained, nothing added.">
+
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/designs.css">
+
+    <!-- feed/status.js is written automatically (stock status from Facebook). js/config.js holds the settings you can change. -->
+    <script src="feed/status.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/site.js" defer></script>
+</head>
+<body>
+
+    <!-- Icons used around the page -->
+    <svg class="sprite" aria-hidden="true" focusable="false">
+        <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+        <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></symbol>
+        <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></symbol>
+        <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 7 7 0 1 0 20 14.5z"/></symbol>
+        <symbol id="i-play" viewBox="0 0 24 24"><path class="solid" d="M8 5v14l11-7z"/></symbol>
+        <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+        <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></symbol>
+        <symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5M11 8.5v5M8.5 11h5"/></symbol>
+    </svg>
+
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- Announcement bar: text and colours come from js/config.js -->
+    <div id="announcement-bar" class="announcement" role="status">
+        <span id="announcement-text"></span>
+    </div>
+
+    <header class="site-header" id="site-header">
+        <div class="wrap site-header__row">
+            <a class="brand" href="#top">
+                <span class="brand__mark"><img src="img/logo.jpg" alt="" width="192" height="192" decoding="async" data-fallback="logo.png"></span>
+                <span class="brand__text">
+                    <span class="brand__name">Backyard Honey</span>
+                    <span class="brand__sub">from Allan's Apiary, Huntingdon</span>
+                </span>
+            </a>
+
+            <span class="season" id="seasonal-badge" title="What the bees are up to this season"><span id="seasonal-text"></span></span>
+
+            <nav class="site-nav" aria-label="Main">
+                <a href="#shop">Our honey</a>
+                <a href="#promise">Our promise</a>
+                <a href="#enjoy">Ways to enjoy it</a>
+                <a href="#apiary">The apiary</a>
+                <a href="#gallery">Gallery</a>
+                <a href="#faq">Questions</a>
+            </nav>
+
+            <div class="site-header__tools">
+                <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch between light and dark mode" title="Light / dark mode">
+                    <svg class="icon icon--moon"><use href="#i-moon"/></svg>
+                    <svg class="icon icon--sun"><use href="#i-sun"/></svg>
+                </button>
+                <a class="btn btn--facebook btn--small header-facebook" href="https://www.facebook.com/people/Backyard-Honey/61592085643779/" target="_blank" rel="noopener noreferrer">
+                    <i class="fa-brands fa-facebook-f" aria-hidden="true"></i> Facebook
+                </a>
+                <button id="mobile-menu-btn" class="icon-btn menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu">
+                    <svg class="icon icon--menu"><use href="#i-menu"/></svg>
+                    <svg class="icon icon--close"><use href="#i-close"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <nav id="mobile-menu" class="mobile-menu" aria-label="Mobile" hidden>
+            <a href="#shop">Our honey</a>
+            <a href="#promise">Our promise</a>
+            <a href="#enjoy">Ways to enjoy it</a>
+            <a href="#apiary">The apiary</a>
+            <a href="#gallery">Gallery</a>
+            <a href="#faq">Questions</a>
+            <a class="btn btn--facebook" href="https://www.facebook.com/people/Backyard-Honey/61592085643779/" target="_blank" rel="noopener noreferrer">
+                <i class="fa-brands fa-facebook-f" aria-hidden="true"></i> Visit our Facebook page
+            </a>
+        </nav>
+    </header>
+
+    <main id="main">
+
+        <!-- ============ HERO ============ -->
+        <section class="hero" id="top">
+            <div class="hero__photo" aria-hidden="true">
+                <img src="img/honeycomb.jpg" alt="" width="1376" height="768" loading="lazy" decoding="async">
+            </div>
+            <div class="wrap hero__grid">
+                <div class="hero__copy">
+                    <p class="hero__origin">Allan's Apiary, Huntingdon</p>
+                    <h1>Real local honey, straight from our hives.</h1>
+                    <p class="hero__lead">Backyard Honey is raw and unpasteurised. We spin it from the comb, coarse strain it and jar it by hand, with nothing added and nothing taken away.</p>
+                    <div class="hero__actions">
+                        <a class="btn btn--primary" data-message-link href="https://www.facebook.com/people/Backyard-Honey/61592085643779/" target="_blank" rel="noopener noreferrer">
+                            <i class="fa-brands fa-facebook-messenger" aria-hidden="true"></i> Message us to order
+                        </a>
+                        <a class="btn btn--ghost" href="#promise">How our honey is handled</a>
+                    </div>
+                </div>
+                <div class="hero__art">
+                    <img class="hero__logo" src="img/logo-large.jpg" alt="Backyard Honey from Allan's Apiary" width="560" height="560" loading="lazy" decoding="async">
+                    <img class="hero__jar" src="img/jar.jpg" alt="A jar of Huntingdonshire Honey from Allan's Apiary" width="500" height="625" loading="lazy" decoding="async">
+                    <img class="hero__keeper" src="img/keeper.jpg" alt="Our beekeeper lifting a frame covered in bees out of a hive" width="404" height="720" loading="lazy" decoding="async">
+                    <p class="price-tag"><strong>£10</strong> <span>a jar</span></p>
+                </div>
+            </div>
+            <ul class="facts wrap">
+                <li><strong>Coarse strained</strong> <span>wax out, pollen left in</span></li>
+                <li><strong>Unheated</strong> <span>never pasteurised</span></li>
+                <li><strong>Nothing added</strong> <span>honey and only honey</span></li>
+                <li><strong>Huntingdonshire</strong> <span>from our own hives</span></li>
+            </ul>
+        </section>
+
+        <!-- ============ WHAT WE SELL ============ -->
+        <section class="section" id="shop">
+            <div class="wrap">
+                <header class="section__head">
+                    <h2>What we sell</h2>
+                    <p>One thing, done properly: honey from our own bees. We take orders by message on Facebook.</p>
+                </header>
+                <div class="products">
+                    <article class="product">
+                        <div class="product__photo"><img src="img/jar.jpg" alt="A jar of Huntingdonshire Honey" width="500" height="625" loading="lazy" decoding="async"></div>
+                        <div class="product__body">
+                            <div class="product__info">
+                                <p class="stock" id="stock-badge" hidden></p>
+                                <h3>Huntingdonshire Honey</h3>
+                                <p>Our original honey: a blend of wild nectar from local flowers, made by our own bees and jarred by us. Raw, unpasteurised and coarse strained.</p>
+                            </div>
+                            <div class="product__buy">
+                                <p class="product__price"><strong>£10</strong> per jar</p>
+                                <a class="btn btn--primary" data-message-link href="https://www.facebook.com/people/Backyard-Honey/61592085643779/" target="_blank" rel="noopener noreferrer">
+                                    <i class="fa-brands fa-facebook-messenger" aria-hidden="true"></i> Message us to order
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="product product--soon">
+                        <div class="product__photo"><img src="media/handcrafted-beeswax-candles-showcase.jpg" alt="Five hand-poured beeswax candles in bee, flower and honeycomb moulds" width="1600" height="1200" loading="lazy" decoding="async"></div>
+                        <div class="product__body">
+                            <div class="product__info">
+                                <p class="stock stock--soon">Coming soon</p>
+                                <h3>Beeswax candles</h3>
+                                <p>Hand-poured beeswax candles in bee, flower and honeycomb moulds. They are not on sale yet. We'll announce them on our Facebook page first.</p>
+                            </div>
+                            <div class="product__buy">
+                                <a class="btn btn--ghost" href="https://www.facebook.com/people/Backyard-Honey/61592085643779/" target="_blank" rel="noopener noreferrer">
+                                    <i class="fa-brands fa-facebook-f" aria-hidden="true"></i> Follow us for the launch
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ OUR PROMISE ============ -->
+        <section class="section section--alt" id="promise">
+            <div class="wrap">
+                <header class="section__head">
+                    <h2>How our honey is handled</h2>
+                    <p>Honey sold at large scale is often a blend from several countries, warmed and finely filtered so it stays clear and runny on the shelf. Ours is handled as little as possible. This is exactly what that means.</p>
+                </header>
+                <div class="compare-wrap">
+                    <table class="compare">
+                        <thead>
+                            <tr>
+                                <th scope="col"><span class="visually-hidden">What we compare</span></th>
+                                <th scope="col" class="compare__ours">Backyard Honey</th>
+                                <th scope="col">Typical large-scale blended honey</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row">Heat</th>
+                                <td class="compare__ours" data-label="Backyard Honey"><strong>Unheated.</strong> Spun from the comb and jarred without pasteurising.</td>
+                                <td data-label="Typical large-scale blended honey">Often warmed or pasteurised so it pours easily and stays liquid for longer.</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Straining</th>
+                                <td class="compare__ours" data-label="Backyard Honey"><strong>Coarse strained only.</strong> Bits of wax come out. The natural pollen stays in.</td>
+                                <td data-label="Typical large-scale blended honey">Often finely filtered for a clear, uniform look.</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">What's in the jar</th>
+                                <td class="compare__ours" data-label="Backyard Honey"><strong>Honey and nothing else.</strong></td>
+                                <td data-label="Typical large-scale blended honey">Also only honey. By law nothing may be added to anything sold as honey.</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Where it's from</th>
+                                <td class="compare__ours" data-label="Backyard Honey"><strong>Allan's Apiary, Huntingdon.</strong> Harvested and jarred by us.</td>
+                                <td data-label="Typical large-scale blended honey">Frequently labelled as a blend of honeys from more than one country.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="footnote">"Raw" has no legal definition in the UK. When we say raw, we mean what this table says: unheated, coarse strained and nothing added.</p>
+            </div>
+        </section>
+
+        <!-- ============ WAYS TO ENJOY IT ============ -->
+        <section class="section" id="enjoy">
+            <div class="wrap">
+                <header class="section__head">
+                    <h2>Ways to enjoy it</h2>
+                    <p>Pick a category to see how we like to use ours.</p>
+                </header>
+                <div class="tabs" role="group" aria-label="Filter the ideas">
+                    <button type="button" class="pairing-tab is-active" aria-pressed="true" data-category="all">All ideas</button>
+                    <button type="button" class="pairing-tab" aria-pressed="false" data-category="drinks">Hot drinks</button>
+                    <button type="button" class="pairing-tab" aria-pressed="false" data-category="cheese">Cheese boards</button>
+                    <button type="button" class="pairing-tab" aria-pressed="false" data-category="breakfast">Breakfast</button>
+                    <button type="button" class="pairing-tab" aria-pressed="false" data-category="cooking">Cooking</button>
+                </div>
+                <div class="pairings">
+                    <article class="pairing-card" data-category="drinks">
+                        <h3>Tea</h3>
+                        <p>Stir a spoonful into a mug of tea in place of sugar. It adds a floral note that sugar doesn't.</p>
+                    </article>
+                    <article class="pairing-card" data-category="drinks">
+                        <h3>Honey and lemon</h3>
+                        <p>A spoonful in hot water with a slice of lemon: the classic comforting mug on a cold evening.</p>
+                    </article>
+                    <article class="pairing-card" data-category="cheese">
+                        <h3>Cheddar and goat's cheese</h3>
+                        <p>Drizzle over tangy goat's cheese or a sharp mature cheddar, with a handful of walnuts alongside.</p>
+                    </article>
+                    <article class="pairing-card" data-category="breakfast">
+                        <h3>Porridge, yoghurt and toast</h3>
+                        <p>Spoon it thickly over sourdough toast, Greek yoghurt or a bowl of morning oats.</p>
+                    </article>
+                    <article class="pairing-card" data-category="cooking">
+                        <h3>Glazes and bakes</h3>
+                        <p>Brush over roast carrots or a ham for the last ten minutes, or use it in flapjacks.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ THE APIARY ============ -->
+        <section class="section section--alt" id="apiary">
+            <div class="wrap">
+                <div class="keeper">
+                    <figure class="keeper__photo">
+                        <img src="img/keeper.jpg" alt="Our beekeeper in a bee suit holding up a hive frame covered in bees" width="404" height="720" loading="lazy" decoding="async">
+                        <figcaption>Checking a frame at the apiary</figcaption>
+                    </figure>
+                    <div class="keeper__text">
+                        <h2>Kept by hand at Allan's Apiary</h2>
+                        <p>Every jar of Backyard Honey comes from our own hives in Huntingdon. We look after the bees ourselves, open and check each hive by hand through the season, and take the honey off ourselves.</p>
+                        <p>That means we can tell you exactly where your jar came from, because we were there for all of it.</p>
+                        <p>Our bees forage the gardens, hedgerows and fruit trees around the apiary, and in return they pollinate them.</p>
+                        <a class="btn btn--ghost" href="#gallery">See photos and videos from the apiary</a>
+                    </div>
+                </div>
+
+                <h3 class="journey__title">From hive to jar</h3>
+                <ol class="journey">
+                    <li>
+                        <img src="img/step-apiary.jpg" alt="Rows of wooden beehives in a clearing among trees" width="474" height="850" loading="lazy" decoding="async">
+                        <h4>The apiary</h4>
+                        <p>Our hives stand in a quiet wooded corner of Huntingdon.</p>
+                    </li>
+                    <li>
+                        <img src="img/step-check.jpg" alt="The beekeeper lifting a frame out of the top of a hive" width="478" height="850" loading="lazy" decoding="async">
+                        <h4>Checking the hives</h4>
+                        <p>Through the season each hive is opened and looked over, frame by frame.</p>
+                    </li>
+                    <li>
+                        <img src="img/step-frames.jpg" alt="An open hive box showing rows of honey frames" width="478" height="850" loading="lazy" decoding="async">
+                        <h4>Taking the honey</h4>
+                        <p>When the frames are full, the honey is spun out and coarse strained.</p>
+                    </li>
+                    <li>
+                        <img src="img/jar.jpg" alt="A finished jar of Huntingdonshire Honey" width="500" height="625" loading="lazy" decoding="async">
+                        <h4>Into the jar</h4>
+                        <p>Jarred and labelled by hand. That's the whole process.</p>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- ============ HISTORY ============ -->
+        <section class="section" id="history">
+            <div class="wrap">
+                <header class="section__head">
+                    <h2>8,000 years of people and bees</h2>
+                    <p>Honey is one of the few foods that keeps for years. People have been going out of their way to get it for a very long time.</p>
+                </header>
+                <ol class="timeline">
+                    <li>
+                        <p class="timeline__when">Stone Age</p>
+                        <h3>Cave paintings of honey hunters</h3>
+                        <p>8,000-year-old cave paintings in Valencia show early humans gathering wild honeycomb. Honey was prized long before refined sugar existed.</p>
+                    </li>
+                    <li>
+                        <p class="timeline__when">Medieval gardens</p>
+                        <h3>Straw skeps</h3>
+                        <p>For centuries bees were kept in woven straw skeps. Getting the honey out usually meant breaking up the colony's home.</p>
+                    </li>
+                    <li>
+                        <p class="timeline__when">Country custom</p>
+                        <h3>Telling the bees</h3>
+                        <p>In rural Britain it was long the custom to tell the hives the family's news: births, marriages and deaths. The bees were treated as part of the household.</p>
+                    </li>
+                    <li>
+                        <p class="timeline__when">19th century to today</p>
+                        <h3>Moveable frame hives</h3>
+                        <p>Hives with removable frames let beekeepers check the colony and harvest honey cleanly, without destroying the comb. It is how we keep bees today.</p>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- ============ INSIDE THE HIVE ============ -->
+        <section class="section section--alt" id="hive">
+            <div class="wrap">
+                <header class="section__head">
+                    <h2>Who does what inside the hive</h2>
+                    <p>Every jar is the work of tens of thousands of bees, each with a job.</p>
+                </header>
+                <div class="castes">
+                    <article class="caste">
+                        <h3>The queen</h3>
+                        <p class="caste__fact">Lays up to 2,000 eggs a day</p>
+                        <p>The heart of the colony. She can live for three to five years and gives off pheromones that keep the hive working together.</p>
+                    </article>
+                    <article class="caste">
+                        <h3>Worker bees</h3>
+                        <p class="caste__fact">All female</p>
+                        <p>They forage for nectar and pollen, build the wax comb, raise the young, guard the entrance and turn nectar into honey.</p>
+                    </article>
+                    <article class="caste">
+                        <h3>Drones</h3>
+                        <p class="caste__fact">The male bees</p>
+                        <p>Drones mate with young queens from neighbouring colonies, which keeps the local bee population genetically healthy.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ GALLERY ============ -->
+        <section class="section" id="gallery">
+            <div class="wrap">
+                <header class="section__head">
+                    <h2>From the apiary and the workshop</h2>
+                    <p>Photos and videos from our Facebook page. Tap a photo to see it full size, or a video to play it.</p>
+                </header>
+
+                <!-- New Facebook posts, photos and videos, are added to the start of this grid automatically
+                     (see FACEBOOK-FEED-SETUP). The photo cards below are permanent ones you can edit by hand. -->
+                <div class="posts" id="posts">
+
+                    <article class="post">
+                        <button type="button" class="post__media" data-lightbox="media/full-set-of-canldes.jpg" data-caption="Full beeswax candle set" aria-label="View photo full size: Full beeswax candle set">
+                            <img src="media/full-set-of-canldes.jpg" alt="Nine beeswax candles in red, orange, yellow, black and green" width="1600" height="900" loading="lazy" decoding="async" data-fallback="media/fallbackerror.jpg">
+                            <span class="post__kind">Photo</span>
+                        </button>
+                        <div class="post__body"><h3>Full beeswax candle set</h3></div>
+                    </article>
+
+                    <article class="post">
+                        <button type="button" class="post__media" data-lightbox="media/pure-honey-advertisement-poster.jpg" data-caption="Our pure honey advert" aria-label="View photo full size: Our pure honey advert">
+                            <img src="media/pure-honey-advertisement-poster.jpg" alt="Backyard Honey advert showing a jar of Huntingdonshire Honey at £10 per jar" width="945" height="1260" loading="lazy" decoding="async" data-fallback="media/fallbackerror.jpg">
+                            <span class="post__kind">Photo</span>
+                        </button>
+                        <div class="post__body"><h3>Our pure honey advert</h3></div>
+                    </article>
+
+                    <article class="post">
+                        <button type="button" class="post__media" data-lightbox="media/handcrafted-beeswax-candles-showcase.jpg" data-caption="A few of our new candles" aria-label="View photo full size: A few of our new candles">
+                            <img src="media/handcrafted-beeswax-candles-showcase.jpg" alt="Five beeswax candles in yellow, red and green standing in a row" width="1600" height="1200" loading="lazy" decoding="async" data-fallback="media/fallbackerror.jpg">
+                            <span class="post__kind">Photo</span>
+                        </button>
+                        <div class="post__body"><h3>A few of our new candles</h3></div>
+                    </article>
+
+                    <article class="post">
+                        <button type="button" class="post__media" data-lightbox="media/beeswax-candles-trio-showcase.jpg" data-caption="Handcrafted beeswax candles trio" aria-label="View photo full size: Handcrafted beeswax candles trio">
+                            <img src="media/beeswax-candles-trio-showcase.jpg" alt="Three beeswax candles, one yellow with a bee and two green" width="1600" height="1200" loading="lazy" decoding="async" data-fallback="media/fallbackerror.jpg">
+                            <span class="post__kind">Photo</span>
+                        </button>
+                        <div class="post__body"><h3>Handcrafted beeswax candles trio</h3></div>
+                    </article>
+
+                </div>
+
+                <div class="posts__more">
+                    <button type="button" class="btn btn--ghost" id="posts-more" hidden>Show more</button>
+                    <a class="btn btn--facebook" href="https://www.facebook.com/people/Backyard-Honey/61592085643779/" target="_blank" rel="noopener noreferrer">
+                        <i class="fa-brands fa-facebook-f" aria-hidden="true"></i> See everything on Facebook
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ CRYSTALLISATION ============ -->
+        <section class="section section--alt" id="care">
+            <div class="wrap">
+                <div class="note">
+                    <div class="note__text">
+                        <h2>Has your honey turned solid or thick?</h2>
+                        <p>That's crystallisation, and it is completely natural. Most pure honey sets over time, and honey that hasn't been heated or finely filtered tends to set sooner. It is still perfectly good to eat.</p>
+                    </div>
+                    <ul class="ticks">
+                        <li><svg class="icon"><use href="#i-check"/></svg> Stand the closed jar in warm water, about 40°C</li>
+                        <li><svg class="icon"><use href="#i-check"/></svg> Stir gently until it runs again</li>
+                        <li><svg class="icon"><use href="#i-check"/></svg> Don't microwave it</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ QUESTIONS ============ -->
+        <section class="section" id="faq">
+            <div class="wrap wrap--narrow">
+                <header class="section__head">
+                    <h2>Questions and answers</h2>
+                </header>
+                <div class="faq">
+                    <div class="faq__item">
+                        <h3><button type="button" class="faq-btn" aria-expanded="false" aria-controls="faq-answer-1"><span>How do I order, and how much is it?</span><svg class="icon"><use href="#i-chevron"/></svg></button></h3>
+                        <div id="faq-answer-1" class="faq__answer" hidden>
+                            <p>A jar is £10. Message us on Facebook using any of the buttons on this page and we'll sort out the rest with you there. The bar at the top of the page says whether we have jars in stock.</p>
+                        </div>
+                    </div>
+                    <div class="faq__item">
+                        <h3><button type="button" class="faq-btn" aria-expanded="false" aria-controls="faq-answer-2"><span>Is anything added to Backyard Honey?</span><svg class="icon"><use href="#i-chevron"/></svg></button></h3>
+                        <div id="faq-answer-2" class="faq__answer" hidden>
+                            <p>No. It is honey and nothing else: no sugar, syrup, water or preservatives. We never feed our bees sugar while they are making the honey we harvest.</p>
+                        </div>
+                    </div>
+                    <div class="faq__item">
+                        <h3><button type="button" class="faq-btn" aria-expanded="false" aria-controls="faq-answer-3"><span>What do you mean by raw?</span><svg class="icon"><use href="#i-chevron"/></svg></button></h3>
+                        <div id="faq-answer-3" class="faq__answer" hidden>
+                            <p>We mean it has not been heated or pasteurised, and it has only been coarse strained to take out bits of wax. "Raw" isn't a term defined in UK honey law, so we'd rather tell you exactly what we do.</p>
+                        </div>
+                    </div>
+                    <div class="faq__item">
+                        <h3><button type="button" class="faq-btn" aria-expanded="false" aria-controls="faq-answer-4"><span>Why has my honey turned solid or thick?</span><svg class="icon"><use href="#i-chevron"/></svg></button></h3>
+                        <div id="faq-answer-4" class="faq__answer" hidden>
+                            <p>It has crystallised, which is natural and happens to most pure honey over time. Stand the closed jar in a bowl of warm water and it will soften again.</p>
+                        </div>
+                    </div>
+                    <div class="faq__item">
+                        <h3><button type="button" class="faq-btn" aria-expanded="false" aria-controls="faq-answer-5"><span>How should I store it?</span><svg class="icon"><use href="#i-chevron"/></svg></button></h3>
+                        <div id="faq-answer-5" class="faq__answer" hidden>
+                            <p>Keep the jar tightly closed in a dry cupboard at room temperature. Don't keep it in the fridge: the cold makes honey crystallise faster.</p>
+                        </div>
+                    </div>
+                    <div class="faq__item">
+                        <h3><button type="button" class="faq-btn" aria-expanded="false" aria-controls="faq-answer-6"><span>Can babies have honey?</span><svg class="icon"><use href="#i-chevron"/></svg></button></h3>
+                        <div id="faq-answer-6" class="faq__answer" hidden>
+                            <p>No. Honey of any kind should not be given to babies under 12 months old.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap site-footer__row">
+            <a class="brand brand--footer" href="#top">
+                <span class="brand__mark"><img src="img/logo.jpg" alt="" width="192" height="192" loading="lazy" decoding="async" data-fallback="logo.png"></span>
+                <span class="brand__text">
+                    <span class="brand__name">Backyard Honey</span>
+                    <span class="brand__sub">from Allan's Apiary, Huntingdon</span>
+                </span>
+            </a>
+            <nav class="site-footer__nav" aria-label="Footer">
+                <a href="#shop">Our honey</a>
+                <a href="#promise">Our promise</a>
+                <a href="#enjoy">Ways to enjoy it</a>
+                <a href="#apiary">The apiary</a>
+                <a href="#gallery">Gallery</a>
+                <a href="#faq">Questions</a>
+                <a href="https://www.facebook.com/people/Backyard-Honey/61592085643779/" target="_blank" rel="noopener noreferrer">Facebook</a>
+            </nav>
+            <p class="site-footer__legal"><span>Honey is not suitable for babies under 12 months.</span> <span>&copy; <span id="copyright-year">2026</span> Backyard Honey. All rights reserved.</span></p>
+        </div>
+    </footer>
+
+    <!-- Message button that follows you down the page on phones -->
+    <a class="sticky-cta" id="sticky-cta" data-message-link href="https://www.facebook.com/people/Backyard-Honey/61592085643779/" target="_blank" rel="noopener noreferrer">
+        <i class="fa-brands fa-facebook-messenger" aria-hidden="true"></i> Message us to order
+    </a>
+
+    <!-- Photo pop-up -->
+    <div id="image-modal" class="modal" role="dialog" aria-modal="true" aria-label="Photo viewer" data-modal hidden>
+        <div class="modal__panel">
+            <button type="button" class="modal__close" aria-label="Close photo" data-modal-close><svg class="icon"><use href="#i-close"/></svg></button>
+            <img id="modal-img" alt="" data-fallback="media/fallbackerror.jpg">
+            <p id="modal-caption" class="modal__caption"></p>
+            <p id="modal-error" class="modal__error" hidden>ERROR: Please report to website designer</p>
+        </div>
+    </div>
+
+    <!-- Video pop-up -->
+    <div id="video-modal" class="modal" role="dialog" aria-modal="true" aria-label="Video player" data-modal hidden>
+        <div class="modal__panel modal__panel--video">
+            <button type="button" class="modal__close" aria-label="Close video" data-modal-close><svg class="icon"><use href="#i-close"/></svg></button>
+            <div id="video-box" class="video-box">
+                <video id="modal-video" controls playsinline preload="metadata"></video>
+                <iframe id="modal-embed" title="Facebook video player" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" hidden></iframe>
+            </div>
+            <div id="video-parts" class="video-parts" role="group" aria-label="Parts of this video" hidden></div>
+            <p id="modal-video-caption" class="modal__caption"></p>
+            <a id="modal-video-link" class="modal__link" target="_blank" rel="noopener noreferrer" hidden>Not playing? Watch it on Facebook</a>
+        </div>
+    </div>
+
+</body>
+</html>

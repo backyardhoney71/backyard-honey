@@ -1,0 +1,8 @@
+Fonts in this folder (all free to use on a commercial website)
+
+Besley, IM Fell Double Pica, Source Serif 4, Fredericka the Great, Karla, Caveat, Jost, Fraunces, Anton
+    SIL Open Font License 1.1 - https://openfontlicense.org
+Special Elite
+    Apache License 2.0 - https://www.apache.org/licenses/LICENSE-2.0
+fa-brands-400.woff2
+    Font Awesome Free 6.4.0 brand icons, trimmed to common social logos - https://fontawesome.com/license/free
