@@ -27,6 +27,8 @@ jobs:
       pages_mode: ${{ steps.pages.outputs.mode }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}   # always start from the newest files, not the ones at the moment the run was queued
 
       - uses: actions/setup-node@v4
         with:
@@ -53,8 +55,16 @@ jobs:
             echo "changed=false" >> "$GITHUB_OUTPUT"
           else
             git commit -m "Update Facebook feed"
-            git pull --rebase origin "$GITHUB_REF_NAME"
-            git push origin "HEAD:$GITHUB_REF_NAME"
+            if ! git push origin "HEAD:$GITHUB_REF_NAME"; then
+              # Something else was uploaded while this ran: take the newest files and put the fresh feed on top
+              rm -rf "$RUNNER_TEMP/feed-new" && cp -r feed "$RUNNER_TEMP/feed-new"
+              git fetch origin "$GITHUB_REF_NAME"
+              git reset --hard "origin/$GITHUB_REF_NAME"
+              rm -rf feed && cp -r "$RUNNER_TEMP/feed-new" feed
+              git add feed
+              git diff --cached --quiet || git commit -m "Update Facebook feed"
+              git push origin "HEAD:$GITHUB_REF_NAME"
+            fi
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
 
