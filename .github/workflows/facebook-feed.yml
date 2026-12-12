@@ -1,0 +1,93 @@
+# Fetches the latest posts from the Backyard Honey Facebook Page about once an hour
+# and puts them into the website's gallery. Setup steps: FACEBOOK-FEED-SETUP.
+name: Facebook feed
+
+on:
+  schedule:
+    - cron: '17 * * * *'        # every hour, at 17 minutes past
+  push:
+    branches: [main, master]
+  workflow_dispatch:            # lets you press "Run workflow" by hand
+
+permissions:
+  contents: write               # to save feed/ into the repository
+  pages: write                  # to republish the site
+  id-token: write
+
+concurrency:
+  group: facebook-feed
+  cancel-in-progress: false
+
+jobs:
+  feed:
+    name: Fetch posts
+    runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.save.outputs.changed }}
+      pages_mode: ${{ steps.pages.outputs.mode }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Make sure ffmpeg is available (shrinks photos and short videos)
+        continue-on-error: true
+        run: command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg)
+
+      - name: Fetch the latest Facebook posts
+        continue-on-error: true   # if Facebook is unreachable the site keeps the posts it already has
+        env:
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+        run: node tools/fetch-facebook-feed.mjs
+
+      - name: Save the feed into the repository
+        id: save
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add feed
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            git commit -m "Update Facebook feed"
+            git pull --rebase origin "$GITHUB_REF_NAME"
+            git push origin "HEAD:$GITHUB_REF_NAME"
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Check how this site is published
+        id: pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: echo "mode=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type 2>/dev/null || echo unknown)" >> "$GITHUB_OUTPUT"
+
+      # Sites published with "Deploy from a branch": ask GitHub to rebuild so the new posts go live.
+      - name: Ask GitHub Pages to republish
+        if: steps.save.outputs.changed == 'true' && steps.pages.outputs.mode != 'workflow'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+
+  # Sites published with "GitHub Actions" as the source: publish from here instead.
+  publish:
+    name: Publish site
+    needs: feed
+    if: needs.feed.outputs.pages_mode == 'workflow' && (github.event_name != 'schedule' || needs.feed.outputs.changed == 'true')
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}   # includes the feed that was just saved
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: '.'
+      - id: deployment
+        uses: actions/deploy-pages@v4
