@@ -222,10 +222,19 @@ async function buildPost(raw) {
         const picture = await bestPhotoUrl(first);
         if (picture) Object.assign(post, await savePicture(picture.url, name, picture));
         if (items.length > 1) post.photos = items.length;
-    } else if (raw.full_picture) {
-        // Shared links and other posts that still come with a picture
+    } else if (raw.full_picture && !/link|share/.test(kind)) {
+        // Other kinds of post that still come with a picture of their own
         Object.assign(post, await savePicture(raw.full_picture, name));
     }
+    // (A shared link's preview picture belongs to the linked site and is often blank, so it is not copied.)
+
+    // A "picture" only a few pixels across is a blank placeholder, not a photo
+    if (post.image && !post.video && !post.embed && (post.width < 200 || post.height < 200)) {
+        await unlink(path.join(ROOT, post.image)).catch(() => {});
+        delete post.image; delete post.width; delete post.height;
+    }
+    // A post that is nothing but a web address (for example a link to this website) has nothing to show here
+    if (!post.image && /^https?:\/\/\S+$/i.test(post.text)) return null;
 
     if (!post.image && !post.text) return null;
     return post;
