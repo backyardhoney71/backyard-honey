@@ -4,7 +4,7 @@ name: Facebook feed
 
 on:
   schedule:
-    - cron: '17 * * * *'        # every hour, at 17 minutes past
+    - cron: '7,22,37,52 * * * *'   # asks GitHub for a run every 15 minutes
   push:
     branches: [main, master]
   workflow_dispatch:            # lets you press "Run workflow" by hand
