@@ -1,8 +1,7 @@
 # Backyard Honey website
 
 ## To do
-- Setup account manager to be able to add remove videos without the requirement of doing it from the source code
-  (the automatic Facebook feed now covers this: see FACEBOOK-FEED-SETUP.md)
+...
 
 ## Settings you can change: `js/config.js`
 | Setting | What it does |
