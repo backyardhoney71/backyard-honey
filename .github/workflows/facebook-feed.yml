@@ -1,10 +1,10 @@
-# Fetches the latest posts from the Backyard Honey Facebook Page about once an hour
+# Fetches the latest posts from the Backyard Honey Facebook Page several times an hour
 # and puts them into the website's gallery. Setup steps: FACEBOOK-FEED-SETUP.
 name: Facebook feed
 
 on:
   schedule:
-    - cron: '7,22,37,52 * * * *'   # asks GitHub for a run every 15 minutes
+    - cron: '7,22,37,52 * * * *'   # asks GitHub for a run every 15 minutes (GitHub skips some when it is busy)
   push:
     branches: [main, master]
   workflow_dispatch:            # lets you press "Run workflow" by hand
@@ -22,6 +22,7 @@ jobs:
   feed:
     name: Fetch posts
     runs-on: ubuntu-latest
+    timeout-minutes: 10           # a stuck run is stopped instead of blocking the next ones
     outputs:
       changed: ${{ steps.save.outputs.changed }}
       pages_mode: ${{ steps.pages.outputs.mode }}
@@ -34,8 +35,9 @@ jobs:
         with:
           node-version: 22
 
-      - name: Make sure ffmpeg is available (shrinks photos and short videos)
-        continue-on-error: true
+      - name: Make sure ffmpeg is available (shrinks photos)
+        continue-on-error: true   # optional extra: without it photos are simply kept at Facebook's size
+        timeout-minutes: 2
         run: command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg)
 
       - name: Fetch the latest Facebook posts
@@ -88,6 +90,7 @@ jobs:
     needs: feed
     if: needs.feed.outputs.pages_mode == 'workflow' && (github.event_name != 'schedule' || needs.feed.outputs.changed == 'true')
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
