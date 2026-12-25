@@ -1,6 +1,12 @@
 {
-  "updated": "2026-12-20T16:04:13.013Z",
+  "updated": "2026-12-25T14:43:24.439Z",
   "posts": [
+    {
+      "id": "1292571943933158_122131556007402854",
+      "date": "2026-12-25T08:55:15+0000",
+      "text": "Happy Xmas from us to all of you",
+      "url": "https://www.facebook.com/122129823183402854/posts/122131556007402854"
+    },
     {
       "id": "1292571943933158_122130964425402854",
       "date": "2026-12-20T15:25:13+0000",
@@ -161,15 +167,6 @@
       "height": 720,
       "duration": 48,
       "embed": "https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1617717783162400%2F&show_text=false"
-    },
-    {
-      "id": "1292571943933158_122122295727402854",
-      "date": "2026-10-24T10:43:17+0000",
-      "text": "",
-      "url": "https://www.facebook.com/122129823183402854/posts/122122295727402854",
-      "image": "feed/media/1292571943933158-122122295727402854.jpg",
-      "width": 1080,
-      "height": 2340
     }
   ]
 }
